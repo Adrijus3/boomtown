@@ -928,7 +928,7 @@
       const chk = (p, side) => {
         if (side.money < 0) return 'Money must be zero or more.';
         if (side.money > p.money) return `${p.name} only has ${fmt(p.money)}.`;
-        for (const i of side.props) if (!this.tradable(p.id, i)) return `${this.B.BOARD[i].name} can't be traded right now.`;
+        for (const i of side.props) if (!this.tradable(p.id, i)) return this.B.BOARD[i] ? `${this.B.BOARD[i].name} can't be traded right now.` : "That place isn't on this board.";
         if (side.pardons > p.pardons.length) return `${p.name} doesn't have that many Pardon cards.`;
         return '';
       };

@@ -734,9 +734,11 @@ function applyKick(room) {
 
 // ------------------------------------------------------------ player actions
 const int = (v) => (Number.isFinite(+v) ? Math.floor(+v) : NaN);
-function cleanSide(x) {
+// Squares are numbered for the board in play (40 classic, 48 big). Anything off the board is kept, not
+// dropped, so the engine rejects the whole offer instead of sending one side of it.
+function cleanSide(x, size) {
   x = x && typeof x === 'object' ? x : {};
-  return { money: Math.max(0, int(x.money) || 0), props: Array.isArray(x.props) ? x.props.slice(0, 40).map(int).filter((i) => i >= 0 && i < 40) : [], pardons: Math.max(0, int(x.pardons) || 0) };
+  return { money: Math.max(0, int(x.money) || 0), props: Array.isArray(x.props) ? x.props.slice(0, size).map(int) : [], pardons: Math.max(0, int(x.pardons) || 0) };
 }
 
 function handleAction(room, c, msg) {
@@ -811,7 +813,7 @@ function handleAction(room, c, msg) {
     }
     case 'trade': {
       if (g.cur.id === pid && !(g.s.debt && g.s.debt.pid === pid)) return 'Trading opens again once your turn is over.';
-      const res = g.proposeTrade({ from: pid, to: int(msg.to), give: cleanSide(msg.give), get: cleanSide(msg.get) });
+      const res = g.proposeTrade({ from: pid, to: int(msg.to), give: cleanSide(msg.give, g.B.SIZE), get: cleanSide(msg.get, g.B.SIZE) });
       if (res.error) return res.error;
       ok = true; break;
     }
