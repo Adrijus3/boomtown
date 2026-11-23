@@ -3573,3 +3573,8 @@ dl dt + dd, .deed dt + dd { margin-top: 4px !important; }
 #board.big .jail-corner .visit { font-size: clamp(5px, 1.05cqi, 10px) !important; letter-spacing: 0 !important; }
 #board.big .corner .tname { font-size: clamp(6px, 1.55cqi, 16px) !important; }
 :root:not([data-sketch]) #board.big .tile.t-left:not(.corner) .tic, :root:not([data-sketch]) #board.big .tile.t-right:not(.corner) .tic { width: 18px !important; height: 18px !important; padding: 3px !important; border-radius: 5px; }
+/* 14 colours: two even rows of 7 that always fit the card, instead of one row that spills out */
+#seatControls .sc-look .palette { display: grid !important; grid-template-columns: repeat(7, minmax(0, 32px)); justify-content: space-between; gap: 8px 4px; }
+#seatControls .sc-look .palette button { width: 100% !important; height: auto !important; aspect-ratio: 1; max-width: 32px; }
+.home-body .palette, .seat-actions > .palette { display: grid; grid-template-columns: repeat(7, minmax(0, 32px)); justify-content: start; gap: 8px; }
+.home-body .palette button, .seat-actions > .palette button { width: 100% !important; height: auto !important; aspect-ratio: 1; max-width: 32px; }
